@@ -39,9 +39,9 @@ This document outlines common Microsoft Outlook issues encountered in IT Support
 
 | Command | Purpose |
 | :--- | :--- |
-| `outlook /cleanviews` | Restores default views (useful if folders look "weird"). |
-| `outlook /resetnavpane` | Clears and regenerates the Navigation Pane for the current profile. |
-| `outlook /cleanreminders` | Clears and regenerates calendar reminders. |
+| outlook /cleanviews | Restores default views (useful if folders look "weird"). |
+| outlook /resetnavpane | Clears and regenerates the Navigation Pane for the current profile. |
+| outlook /cleanreminders | Clears and regenerates calendar reminders. |
 
 # *Advanced Outlook Troubleshooting*
 
@@ -128,3 +128,83 @@ Use the command outlook.exe /resetnavpane in the Run dialog to clear the navigat
 1. Go to File > Account Settings > Account Settings.
 2. Select the account > click Change > More Settings > Advanced.
 3. Uncheck "Download Shared Folders", restart Outlook, then re-check it. This forces a fresh sync of the shared data.
+
+   
+| Advanced Issue | Common Fix / Solution |
+| :--- | :--- |
+| **Not Responding / Freezing** | Disable "Hardware Graphics Acceleration" in Options > Advanced. |
+| **Missing Folders** | Go to View Tab > Click "Reset View" or run `outlook /cleanviews`. |
+| **Rules Not Working** | Use `outlook /cleanserverrules` to reset server-side rules. |
+| **Signature Crash** | Clear files in `%appdata%\Microsoft\Signatures` folder. |
+| **Email Stuck in Outbox** | Set Outlook to "Work Offline", delete the stuck mail, then go back Online. |
+
+---
+
+##  Outlook Error Codes & Quick Fix Reference
+
+ You will often encounter specific error codes. Use this table to quickly identify the root cause and resolve the issue.
+
+
+| Error Code | Potential Cause | Recommended Solution |
+| :--- | :--- | :--- |
+| **0x8004010F** | Outlook Data File (.OST) cannot be accessed. | Create a **New Outlook Profile** via Control Panel. |
+| **0x800CCC0E** | Cannot connect to the mail server (IMAP/SMTP). | Verify **Server Port Numbers** (993 for IMAP, 465 for SMTP). |
+| **0x8004210B** | Operation timed out while sending emails. | Increase **Server Timeouts** in Advanced Account Settings. |
+| **0x8004060C** | Mailbox/Data file has reached maximum size. | **Archive** old emails or empty the 'Deleted Items' folder. |
+| **0x800CCC0F** | Connection to the server was interrupted. | Check Internet/VPN or temporarily disable **Antivirus/Firewall**. |
+| **0x80040115** | Connection to Microsoft Exchange is unavailable. | Run `ipconfig /flushdns` in CMD and check VPN status. |
+| **0x800CCC13** | Cannot connect to the network after Windows update. | Run `sfc /scannow` in Command Prompt (Admin) to fix system files. |
+
+---
+
+## Detailed Step-by-Step Fixes for Outlook Errors
+
+If the basic troubleshooting doesn't work, follow these specific steps based on the Error Code encountered.
+
+### 1. Error 0x8004010F (OST File Access Issue)
+*This usually occurs when the Outlook profile is corrupted or the data file is moved.*
+1. Close Outlook.
+2. Open Control Panel > Mail (Microsoft Outlook).
+3. Click Show Profiles > Click Add to create a new profile name.
+4. Enter the user's name and email address to configure the account.
+5. Once finished, select "Always use this profile" and choose the newly created profile.
+6. Restart Outlook and wait for the mailbox to sync.
+
+### 2. Error 0x800CCC0E (Connection to Server Failed)
+*Commonly seen in IMAP/SMTP accounts like Gmail or Yahoo.*
+1. In Outlook, go to File > Account Settings > Account Settings.
+2. Select the email account and click Change > More Settings.
+3. Navigate to the Advanced tab.
+4. Set Incoming server (IMAP) port to 993 (Use SSL/TLS).
+5. Set Outgoing server (SMTP) port to 465 or 587 (Use SSL/TLS or STARTTLS).
+6. Click OK and run Test Account Settings.
+
+### 3. Error 0x8004060C (Mailbox Full)
+*The PST/OST data file has reached its maximum storage limit.*
+1. Go to File > Tools > Mailbox Cleanup.
+2. Click View Mailbox Size to identify which folders are consuming the most space.
+3. Empty the Deleted Items and Junk Email folders.
+4. Go to File > Account Settings > Data Files tab. 
+5. Select the file and click Settings > Advanced > Outlook Data File Settings > Compact Now to reclaim space.
+
+### 4. Error 0x80040115 (Exchange Connection Unavailable)
+*Common when working remotely or using a VPN.*
+1. Close Outlook completely.
+2. Open Command Prompt (CMD) as an Administrator.
+3. Type `ipconfig /flushdns` and press Enter.
+4. Ensure the VPN is connected and stable.
+5. Try to ping the mail server (e.g., `ping ://office365.com`) to check connectivity.
+6. Restart Outlook.
+
+### 5. Error 0x800CCC13 (Post-Windows Update Issue)
+*System files often get corrupted after a major Windows update.*
+1. Close Outlook.
+2. Open Command Prompt (CMD) as an Administrator.
+3. Type `sfc /scannow` and press Enter.
+4. Wait for the system scan to reach 100% and fix any corrupted files.
+5. Restart the computer and then launch Outlook.
+
+
+
+
+
