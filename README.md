@@ -60,8 +60,15 @@ Use the command outlook.exe /resetnavpane in the Run dialog to clear the navigat
 
 1. Close Outlook and all Office apps.
 2. Open Control Panel > Credential Manager.
-3. Under Windows Credentials, remove all stored credentials related to "MicrosoftOffice16" or "Outlook".
-4. Restart Outlook and sign in again to create a fresh credential token.
+
+
+<img width="617" height="173" alt="image" src="https://github.com/user-attachments/assets/00d70478-c68b-41c1-858b-95eb7c639a2f" />
+
+4. Under Windows Credentials, remove all stored credentials related to "MicrosoftOffice16" or "Outlook".
+
+   <img width="556" height="150" alt="image" src="https://github.com/user-attachments/assets/04de5523-1268-4097-a1b7-b33eedf254f0" />
+
+6. Restart Outlook and sign in again to create a fresh credential token.
    
 ### Solution 2:
 
@@ -71,9 +78,18 @@ Use the command outlook.exe /resetnavpane in the Run dialog to clear the navigat
 3. Click on your Profile Icon (top right) and select Manage your Google Account.
 4. Navigate to the Security tab on the left-hand menu.
 5. Ensure 2-Step Verification is turned ON. (Note: App Passwords are only available if 2SV is active).
-6. Click on 2-Step Verification, scroll to the bottom, and select App passwords.
-7. In the App name field, type a custom name (e.g., "Outlook Desktop") and click Create.
-8. A window will appear with a 16-character password (e.g., abcd efgh ijkl mnop). Copy this password and save it temporarily.
+
+   <img width="927" height="661" alt="image" src="https://github.com/user-attachments/assets/a3f55f1a-adce-4ab3-9edc-b5ff6b19a525" />
+
+7. Click on 2-Step Verification, scroll to the bottom, and select App passwords.
+
+   <img width="843" height="199" alt="image" src="https://github.com/user-attachments/assets/e4b7d28e-d001-429b-91cd-cba070f7ba08" />
+
+9. In the App name field, type a custom name (e.g., "Outlook Desktop") and click Create.
+
+    <img width="632" height="286" alt="image" src="https://github.com/user-attachments/assets/f51a21bb-3027-4e75-81cd-458496c6d81a" />
+
+11. A window will appear with a 16-character password (e.g., abcd efgh ijkl mnop). Copy this password and save it temporarily.
    
 **Step2:**  
 1. Update Outlook Settings
@@ -88,8 +104,14 @@ Use the command outlook.exe /resetnavpane in the Run dialog to clear the navigat
 
 ### Solution:
 1. Go to File > Options > Search.
-2. Click Indexing Options > Advanced.
-3. Click the Rebuild button. #Note: This may take some time depending on the mailbox size.
+
+   <img width="820" height="316" alt="image" src="https://github.com/user-attachments/assets/9229098b-2aeb-4fab-93f2-316317a73265" />
+
+3. Click Indexing Options > Advanced.
+
+   <img width="450" height="355" alt="image" src="https://github.com/user-attachments/assets/05bcd363-6951-4608-b8f9-6ebdfa104c66" />
+
+5. Click the Rebuild button. #Note: This may take some time depending on the mailbox size.
    
 ## *Mailbox Full / Quota Exceeded*
 **Issue:** User is unable to send or receive emails because the storage limit is reached.
