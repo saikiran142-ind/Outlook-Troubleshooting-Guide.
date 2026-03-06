@@ -1,4 +1,4 @@
-# *Outlook-Troubleshooting-Guide.*
+# 💌 *Outlook-Troubleshooting-Guide.*
 This document outlines common Microsoft Outlook issues encountered in IT Support and provides step-by-step solutions to resolve them.
 
 ## *Outlook Profile Recreation*
